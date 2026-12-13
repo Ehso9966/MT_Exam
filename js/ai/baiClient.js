@@ -95,10 +95,12 @@ MT.BaiClient = (function () {
       })
       .catch(function (err) {
         clearTimeout(timer);
-        if (err && err.code) throw err;
-        if (err.name === 'AbortError') {
+        // DOMException also has a numeric `code` (AbortError === 20), so check
+        // the error name before preserving our own string-coded AI errors.
+        if (err && err.name === 'AbortError') {
           throw MT.AIErrors.AIError(MT.AIErrors.ErrorCodes.TIMEOUT, t('error.timeout'), 'timeout');
         }
+        if (err && typeof err.code === 'string') throw err;
         if (err instanceof TypeError) {
           throw MT.AIErrors.AIError(MT.AIErrors.ErrorCodes.NETWORK, t('error.network'), err.message);
         }
@@ -162,10 +164,12 @@ MT.BaiClient = (function () {
       })
       .catch(function (err) {
         clearTimeout(timer);
-        if (err && err.code) throw err;
-        if (err.name === 'AbortError') {
+        // DOMException also has a numeric `code` (AbortError === 20), so check
+        // the error name before preserving our own string-coded AI errors.
+        if (err && err.name === 'AbortError') {
           throw MT.AIErrors.AIError(MT.AIErrors.ErrorCodes.TIMEOUT, t('error.timeout'), 'timeout');
         }
+        if (err && typeof err.code === 'string') throw err;
         if (err instanceof TypeError) {
           throw MT.AIErrors.AIError(MT.AIErrors.ErrorCodes.NETWORK, t('error.network'), err.message);
         }

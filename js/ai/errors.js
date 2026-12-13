@@ -50,6 +50,9 @@ MT.AIErrors = (function () {
 
   function friendlyMessage(err) {
     if (!err) return t('error.generic');
+    // Safety net: a raw browser abort must never surface its technical
+    // "signal is aborted without reason" message to the user.
+    if (err.name === 'AbortError' || err.code === 20) return t('error.timeout');
     if (err.code === ErrorCodes.NO_KEY) return t('error.noKey');
     if (err.code === ErrorCodes.AUTH) return t('error.auth');
     if (err.code === ErrorCodes.RATE_LIMIT) return t('error.rateLimit');

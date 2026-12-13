@@ -25,6 +25,9 @@ npm-debug.log*
 tmp/
 .tmp/
 
+# Deployment tooling
+.vercel/
+
 # Do NOT commit API keys
 # Server manages the key. No client-side key is stored.
 .git_backup/
